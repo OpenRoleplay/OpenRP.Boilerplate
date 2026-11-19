@@ -2,6 +2,8 @@
 using Microsoft.Extensions.Logging;
 using OpenRP.Boilerplate.Configuration;
 using OpenRP.Framework.Database;
+using OpenRP.Framework.Database.Extensions;
+using OpenRP.Framework.Database.Models;
 using OpenRP.Framework.Extensions;
 
 namespace OpenRP.Boilerplate.Data
@@ -32,6 +34,16 @@ namespace OpenRP.Boilerplate.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyOpenRoleplayFrameworkModelConfigurations();
+
+            // Fishing levels are saved under this skill; the Framework leaves seeding skills to the host.
+            modelBuilder.Entity<SkillModel>().HasDefaultData(
+                new SkillModel
+                {
+                    Id = 1,
+                    Name = "Fishing",
+                    Description = "Patience, a steady hand and a high tolerance for wet socks."
+                }
+            );
         }
     }
 }
