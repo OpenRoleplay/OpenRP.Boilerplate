@@ -23,6 +23,7 @@ using SampSharp.Entities.SAMP;
 using SampSharp.Entities.SAMP.Commands;
 using SampSharp.OpenMp.Core;
 using SampSharp.OpenMp.Core.Std;
+using OpenRP.OpenMp.OpenExtensions;
 using OpenRP.OpenMp.Streamer;
 using System.Reflection;
 using System.Text;
@@ -61,6 +62,7 @@ namespace OpenRP.Boilerplate
                         .CacheAllQueries(CacheExpirationMode.Absolute, TimeSpan.FromMinutes(15)))
                 .AddStreamer()
                 .AddColAndreas()
+                .AddOpenExtensions()
                 .AddOpenRoleplayFramework()
                 // Written by ActorRoleplay's generator, so it uses the key and model set below.
                 .AddActorConversations(options => { })
